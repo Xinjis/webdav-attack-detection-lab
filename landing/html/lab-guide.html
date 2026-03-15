@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebDAV Lab Guide</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      max-width: 960px;
+      margin: auto;
+      padding: 40px 24px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: #38bdf8;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    code {
+      background: #020617;
+      color: #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .muted {
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>WebDAV Lab Guide</h1>
+  <p class="muted">
+    Extended guide for the WebDAV Misconfiguration Security Lab.
+  </p>
+
+  <div class="card">
+    <h2>🇬🇧 Lab Configuration</h2>
+    <ul>
+      <li><strong>Endpoint:</strong> <code>/webdav/</code></li>
+      <li><strong>Demo username:</strong> <code>bob</code></li>
+      <li><strong>Demo password:</strong> <code>password123</code></li>
+      <li><strong>Purpose:</strong> Remote authenticated file upload demonstration</li>
+    </ul>
+
+    <h2>🇪🇸 Configuración del laboratorio</h2>
+    <ul>
+      <li><strong>Endpoint:</strong> <code>/webdav/</code></li>
+      <li><strong>Usuario demo:</strong> <code>bob</code></li>
+      <li><strong>Contraseña demo:</strong> <code>password123</code></li>
+      <li><strong>Finalidad:</strong> Demostración de subida remota autenticada de archivos</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 What this lab demonstrates</h2>
+    <ul>
+      <li>Authenticated access to a WebDAV endpoint</li>
+      <li>Remote file upload using HTTP methods such as <code>PUT</code></li>
+      <li>Validation of uploaded content through HTTP retrieval</li>
+      <li>Detection opportunities using logs and method monitoring</li>
+    </ul>
+
+    <h2>🇪🇸 Qué demuestra este laboratorio</h2>
+    <ul>
+      <li>Acceso autenticado a un endpoint WebDAV</li>
+      <li>Subida remota de archivos usando métodos HTTP como <code>PUT</code></li>
+      <li>Validación del contenido subido mediante recuperación HTTP</li>
+      <li>Oportunidades de detección usando logs y monitorización de métodos</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 How to use the lab correctly</h2>
+    <ul>
+      <li>Authenticate against <code>/webdav/</code></li>
+      <li>Upload a benign file to demonstrate remote write capability</li>
+      <li>Retrieve the uploaded file to validate persistence</li>
+      <li>Review logs to identify authentication, enumeration and write activity</li>
+    </ul>
+
+    <h2>🇪🇸 Cómo usar correctamente el laboratorio</h2>
+    <ul>
+      <li>Autenticarse contra <code>/webdav/</code></li>
+      <li>Subir un archivo benigno para demostrar capacidad de escritura remota</li>
+      <li>Recuperar el archivo subido para validar persistencia</li>
+      <li>Revisar los logs para identificar autenticación, enumeración y escritura</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 Blue Team Notes</h2>
+    <ul>
+      <li>Monitor unusual HTTP methods such as <code>PROPFIND</code>, <code>PUT</code>, <code>DELETE</code>, <code>MOVE</code> and <code>MKCOL</code></li>
+      <li>Detect repeated authentication failures and suspicious access patterns</li>
+      <li>Track file creation and modification inside WebDAV directories</li>
+      <li>Correlate authentication activity with write operations</li>
+    </ul>
+
+    <h2>🇪🇸 Notas para Blue Team</h2>
+    <ul>
+      <li>Monitorizar métodos HTTP inusuales como <code>PROPFIND</code>, <code>PUT</code>, <code>DELETE</code>, <code>MOVE</code> y <code>MKCOL</code></li>
+      <li>Detectar fallos repetidos de autenticación y patrones de acceso sospechosos</li>
+      <li>Registrar creación y modificación de archivos dentro de directorios WebDAV</li>
+      <li>Correlacionar actividad de autenticación con operaciones de escritura</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 Hardening Recommendations</h2>
+    <ul>
+      <li>Disable unnecessary WebDAV methods</li>
+      <li>Restrict write access wherever possible</li>
+      <li>Place the service behind a reverse proxy with strict filtering rules</li>
+      <li>Implement monitoring and alerting for WebDAV activity</li>
+    </ul>
+
+    <h2>🇪🇸 Recomendaciones de hardening</h2>
+    <ul>
+      <li>Deshabilitar métodos WebDAV innecesarios</li>
+      <li>Restringir acceso de escritura siempre que sea posible</li>
+      <li>Colocar el servicio detrás de un reverse proxy con reglas estrictas</li>
+      <li>Implementar monitorización y alertas para actividad WebDAV</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 Customizing WebDAV Content</h2>
+    <p>
+      The WebDAV service can include preloaded benign files to make the environment more realistic.
+      These files can be modified or replaced to adapt the scenario.
+    </p>
+
+    <h2>🇪🇸 Personalización del contenido WebDAV</h2>
+    <p>
+      El servicio WebDAV puede incluir archivos benignos precargados para hacer el entorno más realista.
+      Estos archivos pueden modificarse o reemplazarse para adaptar el escenario.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><a href="/" target="_self">← Back to Landing / Volver a la landing</a></h2>
+  </div>
+
+</body>
+</html>

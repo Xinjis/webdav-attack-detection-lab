@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebDAV Misconfiguration Security Lab</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      max-width: 960px;
+      margin: auto;
+      padding: 40px 24px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: #38bdf8;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    code {
+      background: #020617;
+      color: #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .muted {
+      color: #94a3b8;
+    }
+    .endpoint {
+      font-size: 18px;
+      font-weight: bold;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>WebDAV Misconfiguration Security Lab</h1>
+  <p class="muted">
+    Defensive-first lab focused on remote authenticated file upload, detection telemetry and hardening validation.
+  </p>
+
+  <div class="card">
+    <h2>🇬🇧 Lab Objective</h2>
+    <p>
+      This lab demonstrates how an exposed WebDAV service allowing authenticated write operations
+      can lead to remote content modification.
+      The goal is to observe how these actions appear in logs and how defenders can detect and mitigate them.
+    </p>
+
+    <h2>🇪🇸 Objetivo del laboratorio</h2>
+    <p>
+      Este laboratorio demuestra cómo un servicio WebDAV expuesto con permisos de escritura autenticada
+      puede permitir la modificación remota de contenido.
+      El objetivo es observar cómo estas acciones aparecen en los logs y cómo los equipos defensivos pueden detectarlas y mitigarlas.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 Scenario</h2>
+    <p>
+      A WebDAV endpoint is exposed and allows authenticated users to upload and modify files using HTTP methods such as <code>PUT</code>.
+    </p>
+
+    <h2>🇪🇸 Escenario</h2>
+    <p>
+      Un endpoint WebDAV está expuesto y permite a usuarios autenticados subir y modificar archivos utilizando métodos HTTP como <code>PUT</code>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Lab Endpoint / Endpoint del laboratorio</h2>
+    <p class="endpoint">/webdav/</p>
+    <p>
+      This is the main service exposed in the lab. / Este es el servicio principal expuesto en el laboratorio.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 Suggested Interaction</h2>
+    <ul>
+      <li>Authenticate against the WebDAV endpoint</li>
+      <li>Upload a file to demonstrate remote write</li>
+      <li>Retrieve the uploaded file to validate persistence</li>
+      <li>Observe the resulting logs and HTTP methods</li>
+    </ul>
+
+    <h2>🇪🇸 Interacción sugerida</h2>
+    <ul>
+      <li>Autenticarse contra el endpoint WebDAV</li>
+      <li>Subir un archivo para demostrar escritura remota</li>
+      <li>Recuperar el archivo subido para validar persistencia</li>
+      <li>Observar los logs y los métodos HTTP generados</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 Evidence to Observe</h2>
+    <ul>
+      <li>Authentication attempts</li>
+      <li>WebDAV methods such as <code>PROPFIND</code></li>
+      <li>File uploads using <code>PUT</code></li>
+      <li>Changes in the WebDAV directory</li>
+    </ul>
+
+    <h2>🇪🇸 Evidencias a observar</h2>
+    <ul>
+      <li>Intentos de autenticación</li>
+      <li>Métodos WebDAV como <code>PROPFIND</code></li>
+      <li>Subidas de archivos mediante <code>PUT</code></li>
+      <li>Cambios en el directorio WebDAV</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 Blue Team Insights</h2>
+    <ul>
+      <li>Monitor unusual HTTP methods such as <code>PUT</code>, <code>DELETE</code>, <code>MOVE</code> and <code>MKCOL</code></li>
+      <li>Detect repeated authentication failures</li>
+      <li>Track file creation inside WebDAV directories</li>
+      <li>Correlate authentication events with write operations</li>
+    </ul>
+
+    <h2>🇪🇸 Perspectiva Blue Team</h2>
+    <ul>
+      <li>Monitorizar métodos HTTP inusuales como <code>PUT</code>, <code>DELETE</code>, <code>MOVE</code> y <code>MKCOL</code></li>
+      <li>Detectar fallos repetidos de autenticación</li>
+      <li>Registrar creación de archivos dentro de directorios WebDAV</li>
+      <li>Correlacionar eventos de autenticación con operaciones de escritura</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 Hardening Considerations</h2>
+    <ul>
+      <li>Disable unnecessary WebDAV methods</li>
+      <li>Restrict write permissions</li>
+      <li>Implement monitoring and alerting</li>
+      <li>Place WebDAV behind a reverse proxy with strict rules</li>
+    </ul>
+
+    <h2>🇪🇸 Medidas de seguridad</h2>
+    <ul>
+      <li>Deshabilitar métodos WebDAV innecesarios</li>
+      <li>Restringir permisos de escritura</li>
+      <li>Implementar monitorización y alertas</li>
+      <li>Colocar WebDAV detrás de un reverse proxy con reglas estrictas</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Lab Guide</h2>
+    <p>
+      Additional configuration details, usage notes, Blue Team guidance and WebDAV content customization.
+    </p>
+    <p>
+      <a href="/lab-guide.html" target="_blank">Open Lab Guide / Abrir guía del laboratorio</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Detection & Hunting</h2>
+
+    <p>
+      Learn how to investigate suspicious WebDAV activity using the included hunting script.
+    </p>
+
+    <p>
+      <a href="/hunting-guide.html" target="_blank">
+        Open Hunting Guide / Abrir guía de hunting
+      </a>
+    </p>
+  </div>
+  
+  <div class="card">
+    <h2>Hardening</h2>
+    <p>
+      Review the mitigation profiles included in the lab and understand how each one reduces the WebDAV attack surface.
+    </p>
+    <p>
+      <a href="/hardening-guide.html" target="_blank">
+        Open Hardening Guide / Abrir guía de hardening
+      </a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Researcher</h2>
+    <p>
+      Jhonmel Sánchez<br>
+      Security Engineering Lab
+    </p>
+    <p>
+      LinkedIn:
+      <a href="https://www.linkedin.com/in/jalejandro-sanchez-gonzalez/" target="_blank">
+        https://www.linkedin.com/in/jalejandro-sanchez-gonzalez/
+      </a>
+    </p>
+  </div>
+
+</body>
+</html>

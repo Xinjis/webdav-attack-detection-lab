@@ -1,0 +1,23 @@
+services:
+
+  webdav:
+    image: bytemark/webdav
+    environment:
+      AUTH_TYPE: Basic
+      USERNAME: bob
+      PASSWORD: password123
+      LOCATION: /webdav
+    volumes:
+    - ./webdav-content:/var/lib/dav
+    restart: unless-stopped
+
+  portal:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./landing/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./landing/html:/usr/share/nginx/html:ro
+    depends_on:
+      - webdav
+    restart: unless-stopped

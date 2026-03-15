@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WebDAV Detection & Hunting Guide</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#0f172a;
+  color:#e2e8f0;
+  max-width:960px;
+  margin:auto;
+  padding:40px;
+  line-height:1.6;
+}
+
+h1,h2{
+  color:#38bdf8;
+}
+
+.card{
+  background:#111827;
+  border:1px solid #1f2937;
+  border-radius:10px;
+  padding:20px;
+  margin-top:20px;
+}
+
+code{
+  background:#020617;
+  padding:3px 6px;
+  border-radius:4px;
+}
+
+a{
+  color:#38bdf8;
+  text-decoration:none;
+}
+
+ul{
+  padding-left:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>WebDAV Detection & Hunting Guide</h1>
+
+<div class="card">
+
+<h2>🇬🇧 Purpose</h2>
+
+<p>
+This section explains how to use the quick hunting script included in this lab
+to identify suspicious WebDAV activity.
+</p>
+
+<h2>🇪🇸 Propósito</h2>
+
+<p>
+Esta sección explica cómo utilizar el script de hunting incluido en el laboratorio
+para identificar actividad sospechosa en WebDAV.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Hunting Script</h2>
+
+<p>
+The lab includes a quick analysis script designed to simulate a rapid SOC investigation.
+</p>
+
+<code>quick_hunt.sh</code>
+
+</div>
+
+<div class="card">
+
+<h2>🇬🇧 What the script analyzes</h2>
+
+<ul>
+<li>HTTP methods used against the WebDAV endpoint</li>
+<li>Authentication attempts</li>
+<li>File uploads via PUT</li>
+<li>Suspicious file extensions</li>
+<li>Possible enumeration activity</li>
+</ul>
+
+<h2>🇪🇸 Qué analiza el script</h2>
+
+<ul>
+<li>Métodos HTTP usados contra WebDAV</li>
+<li>Intentos de autenticación</li>
+<li>Subidas de archivos mediante PUT</li>
+<li>Extensiones de archivos sospechosas</li>
+<li>Posible actividad de enumeración</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>🇬🇧 Indicators to investigate</h2>
+
+<ul>
+<li><code>PROPFIND</code> requests</li>
+<li><code>PUT</code> file uploads</li>
+<li><code>MOVE</code> operations</li>
+<li>Repeated authentication attempts</li>
+<li>Unusual file names or extensions</li>
+</ul>
+
+<h2>🇪🇸 Indicadores a investigar</h2>
+
+<ul>
+<li>Solicitudes <code>PROPFIND</code></li>
+<li>Subidas de archivos <code>PUT</code></li>
+<li>Operaciones <code>MOVE</code></li>
+<li>Intentos repetidos de autenticación</li>
+<li>Nombres de archivos sospechosos</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>🇬🇧 Blue Team Investigation Approach</h2>
+
+<ul>
+<li>Identify abnormal HTTP methods</li>
+<li>Correlate authentication events with file operations</li>
+<li>Look for web shell uploads</li>
+<li>Analyze request frequency and patterns</li>
+</ul>
+
+<h2>🇪🇸 Enfoque de investigación Blue Team</h2>
+
+<ul>
+<li>Identificar métodos HTTP anómalos</li>
+<li>Correlacionar autenticación con operaciones de archivos</li>
+<li>Buscar posibles webshells</li>
+<li>Analizar patrones de acceso</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Example Suspicious Activity</h2>
+
+<code>
+PUT /webdav/shell.php  
+PROPFIND /webdav/  
+MOVE /webdav/file.txt
+</code>
+
+<p>
+These operations are uncommon in normal web traffic and should be investigated.
+</p>
+
+</div>
+
+<div class="card">
+
+<a href="/">← Back to Landing</a>
+
+</div>
+
+</body>
+</html>

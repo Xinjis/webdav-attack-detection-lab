@@ -1,0 +1,1 @@
+Authorized users may store and retrieve files through WebDAV for demonstration purposes.

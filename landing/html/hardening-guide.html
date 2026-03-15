@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebDAV Hardening Guide</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      max-width: 960px;
+      margin: auto;
+      padding: 40px 24px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: #38bdf8;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    code, pre {
+      background: #020617;
+      color: #cbd5e1;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    pre {
+      padding: 12px;
+      overflow-x: auto;
+    }
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .muted {
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>WebDAV Hardening Guide</h1>
+  <p class="muted">
+    Hardening profiles for the WebDAV Misconfiguration Security Lab.
+  </p>
+
+  <div class="card">
+    <h2>🇬🇧 Purpose</h2>
+    <p>
+      This page documents the mitigation profiles included in the lab to reduce
+      or eliminate the WebDAV attack surface.
+    </p>
+
+    <h2>🇪🇸 Propósito</h2>
+    <p>
+      Esta página documenta los perfiles de mitigación incluidos en el laboratorio
+      para reducir o eliminar la superficie de ataque de WebDAV.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Hardening Profiles</h2>
+    <ul>
+      <li><strong>Level 1 – Restrict Methods</strong></li>
+      <li><strong>Level 2 – Disable WebDAV</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Level 1 – Restrict Methods</h2>
+
+    <p><strong>Configuration file:</strong> <code>hardening/level1-restrict-methods.conf</code></p>
+
+    <h3>🇬🇧 What it does</h3>
+    <p>
+      This profile keeps WebDAV enabled, but only allows read and discovery operations.
+      Dangerous methods used to upload, modify or delete content are blocked.
+    </p>
+
+    <h3>🇪🇸 Qué hace</h3>
+    <p>
+      Este perfil mantiene WebDAV activo, pero solo permite operaciones de lectura
+      y enumeración. Los métodos peligrosos usados para subir, modificar o borrar
+      contenido quedan bloqueados.
+    </p>
+
+    <h3>Expected behavior / Comportamiento esperado</h3>
+    <ul>
+      <li><code>GET</code> → allowed</li>
+      <li><code>HEAD</code> → allowed</li>
+      <li><code>OPTIONS</code> → allowed</li>
+      <li><code>PROPFIND</code> → allowed</li>
+      <li><code>PUT</code> → blocked</li>
+      <li><code>DELETE</code> → blocked</li>
+      <li><code>MOVE</code> → blocked</li>
+      <li><code>MKCOL</code> → blocked</li>
+    </ul>
+
+    <h3>Security value / Valor de seguridad</h3>
+    <p>
+      This profile reduces the attack surface while preserving visibility of the resource.
+      It is useful when WebDAV must remain available but remote write should be blocked.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Level 2 – Disable WebDAV</h2>
+
+    <p><strong>Configuration file:</strong> <code>hardening/level2-disable-webdav.conf</code></p>
+
+    <h3>🇬🇧 What it does</h3>
+    <p>
+      This profile disables WebDAV completely and denies access to the target directory.
+      It removes the endpoint as an exposed attack surface.
+    </p>
+
+    <h3>🇪🇸 Qué hace</h3>
+    <p>
+      Este perfil desactiva WebDAV completamente y deniega el acceso al directorio objetivo.
+      El endpoint deja de estar expuesto como superficie de ataque.
+    </p>
+
+    <h3>Expected behavior / Comportamiento esperado</h3>
+    <ul>
+      <li><code>GET</code> → blocked</li>
+      <li><code>PROPFIND</code> → blocked</li>
+      <li><code>PUT</code> → blocked</li>
+      <li><code>/webdav/</code> → inaccessible</li>
+    </ul>
+
+    <h3>Security value / Valor de seguridad</h3>
+    <p>
+      This profile is appropriate when WebDAV is not required. It provides the strongest
+      reduction of attack surface by removing the exposed functionality entirely.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Validation Strategy / Estrategia de validación</h2>
+
+    <h3>🇬🇧 Before hardening</h3>
+    <ul>
+      <li>Authenticated upload with <code>PUT</code> succeeds</li>
+      <li>Content is retrievable via HTTP</li>
+      <li>Logs show WebDAV activity</li>
+    </ul>
+
+    <h3>🇪🇸 Antes del hardening</h3>
+    <ul>
+      <li>La subida autenticada con <code>PUT</code> funciona</li>
+      <li>El contenido es recuperable por HTTP</li>
+      <li>Los logs muestran actividad WebDAV</li>
+    </ul>
+
+    <h3>🇬🇧 After Level 1</h3>
+    <ul>
+      <li><code>PUT</code> should fail</li>
+      <li><code>PROPFIND</code> should still work</li>
+      <li>Enumeration remains possible, modification does not</li>
+    </ul>
+
+    <h3>🇪🇸 Después de Level 1</h3>
+    <ul>
+      <li><code>PUT</code> debe fallar</li>
+      <li><code>PROPFIND</code> debe seguir funcionando</li>
+      <li>La enumeración sigue siendo posible, la modificación no</li>
+    </ul>
+
+    <h3>🇬🇧 After Level 2</h3>
+    <ul>
+      <li>The endpoint should no longer be usable</li>
+      <li>All WebDAV operations should fail</li>
+    </ul>
+
+    <h3>🇪🇸 Después de Level 2</h3>
+    <ul>
+      <li>El endpoint ya no debería ser utilizable</li>
+      <li>Todas las operaciones WebDAV deberían fallar</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Blue Team Perspective / Perspectiva Blue Team</h2>
+    <ul>
+      <li>Level 1 reduces write-based abuse while preserving visibility for monitoring.</li>
+      <li>Level 2 removes the feature entirely when it is not operationally required.</li>
+      <li>Validation should always confirm that dangerous methods are no longer accepted.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><a href="/" target="_self">← Back to Landing / Volver a la landing</a></h2>
+  </div>
+
+</body>
+</html>

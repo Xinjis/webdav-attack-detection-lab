@@ -1,0 +1,3 @@
+Environment: Demo lab
+Purpose: Detection and hardening validation
+Owner: Jhonmel Sánchez
